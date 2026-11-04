@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: vacation
+  datasource:
+    url: jdbc:postgresql://postgres:5432/vacation
+    username: postgres
+    password: postgres
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    generate-ddl: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:/db/changelog/db.master-changelog.xml
+  jackson:
+    date-format: com.fasterxml.jackson.databind.util.StdDateFormat
+    deserialization:
+      fail-on-unknown-properties: false
+  kafka:
+    bootstrapServers: kafka:9092
+    producer:
+      topic: vacation
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+
+server:
+  port: 8081
+
+vacation:
+  annual-increment: 28
+  annual-job-cron: 0 0 0 1 1 *
+
